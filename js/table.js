@@ -1,0 +1,27 @@
+if(window.gsap&&!rm){(()=>{
+document.head.insertAdjacentHTML('beforeend','<style>.sp{animation:none!important}#rt:empty::after{content:"Your table is empty. Tap + to add a dish.";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:22%;font:800 1rem Archivo;color:#7a0d2a99}#rt{box-shadow:inset 0 0 70px #0002}.li{transition:transform .3s}.li:hover{transform:translateX(8px)}.li:hover h3{color:var(--or)}.li button{transition:border-color .2s}</style>');
+const rt=$('#rt'),pe={},tv={v:0},keys=()=>Object.keys(O).filter(k=>O[k]),pos=(j,n)=>{const a=j/n*6.283-1.57,r=n>1?30:0;return[50+Math.cos(a)*r,50+Math.sin(a)*r]};
+const bdg=(e,k)=>{const b=e.querySelector('i');b.textContent=O[k]>1?'×'+O[k]:'';b.style.display=O[k]>1?'':'none';return b};
+function lay(){const ks=keys();ks.forEach((k,j)=>{const[x,y]=pos(j,ks.length);gsap.to(pe[k],{left:x+'%',top:y+'%',duration:.9,ease:'elastic.out(1,.65)'})})}
+function tix(nk){const ks=keys();$('#tl').innerHTML=ks.length?ks.map(k=>`<li data-k="${k}"><span>${O[k]}× ${D[k][0]}</span><span>${R(O[k]*D[k][1])}<button class="m" data-k="${k}" aria-label="Remove one ${D[k][0]}" style="width:24px;height:24px;border:1.5px solid #8886;border-radius:50%;margin-left:.5rem">−</button></span></li>`).join(''):'<li>Tap + to place a dish on the table.</li>';
+const n=ks.reduce((s,k)=>s+O[k],0),t=ks.reduce((s,k)=>s+O[k]*D[k][1],0);$('#cn').textContent=n+(n==1?' item':' items');
+gsap.to(tv,{v:t,duration:.7,ease:'power2.out',onUpdate:()=>$('#tot').textContent=R(Math.round(tv.v))});
+gsap.fromTo('#tot',{scale:1.25,color:'#e8481c'},{scale:1,color:'#b5123a',duration:.6,ease:'back.out(3)'});
+if(nk!=null)gsap.from(`#tl li[data-k="${nk}"]`,{x:40,opacity:0,backgroundColor:'#f7b50088',duration:.6,ease:'power3.out'})}
+function add(k,fr){const nw=!pe[k];O[k]=(O[k]||0)+1;
+if(nw){const e=pe[k]=document.createElement('div');e.className='sp';e.style.cssText='left:50%;top:50%;opacity:0';e.innerHTML=`<div class="pl" style="--f:${D[k][4]}">${D[k][3]}</div><i></i>`;rt.append(e)}else gsap.set(pe[k],{scale:1,opacity:1,rotation:0});
+const e=pe[k],ks=keys(),[px,py]=pos(ks.indexOf(String(k)),ks.length),b=bdg(e,k);if(nw)gsap.set(e,{left:px+'%',top:py+'%'});lay();tix(k);
+const rr=rt.getBoundingClientRect(),tx=rr.left+rr.width*px/100,ty=rr.top+rr.height*py/100,dx=tx-fr.x,dy=ty-fr.y,f=document.createElement('div');
+f.className='pl';f.style.cssText=`--f:${D[k][4]};position:fixed;z-index:90;width:70px;height:70px;left:${fr.x-35}px;top:${fr.y-35}px;font-size:2.2rem;pointer-events:none`;f.textContent=D[k][3];document.body.append(f);
+const land=()=>{f.remove();gsap.set(e,{opacity:1});gsap.fromTo(e,{scale:1.5},{scale:1,duration:.8,ease:'bounce.out'});gsap.fromTo(b,{scale:0},{scale:1,duration:.5,ease:'back.out(4)'});
+const rp=document.createElement('div');rp.style.cssText=`position:absolute;left:${px}%;top:${py}%;width:30%;aspect-ratio:1;translate:-50% -50%;border:4px solid #e8481c;border-radius:50%;pointer-events:none`;rt.append(rp);gsap.fromTo(rp,{scale:.6,opacity:.9},{scale:1.8,opacity:0,duration:.9,ease:'power2.out',onComplete:()=>rp.remove()});
+for(let i=0;i<10;i++){const s=document.createElement('span');s.textContent=['✦','🌶️','✨'][i%3];s.style.cssText=`position:absolute;left:${px}%;top:${py}%;pointer-events:none;color:#f7b500;z-index:5`;rt.append(s);const a=Math.random()*6.283,d=70+Math.random()*80;gsap.fromTo(s,{scale:.4,opacity:1},{x:Math.cos(a)*d,y:Math.sin(a)*d,rotation:Math.random()*360,scale:1,opacity:0,duration:.9,ease:'power3.out',onComplete:()=>s.remove()})}
+gsap.fromTo(rt,{scale:1.035},{scale:1,duration:.8,ease:'elastic.out(1,.4)'})};
+gsap.timeline({onComplete:land}).to(f,{x:dx,duration:.85,ease:'power1.inOut'},0).to(f,{keyframes:{y:[0,-Math.min(240,Math.abs(dy)+120),dy],easeEach:'power2.inOut'},duration:.85},0).to(f,{rotation:540,scale:rr.width*.3/70,duration:.85,ease:'power1.in'},0)}
+$('#ls').onclick=ev=>{const bt=ev.target.closest('button');if(!bt)return;const r=bt.getBoundingClientRect();gsap.fromTo(bt,{rotation:0,scale:1.5,backgroundColor:'#f7b500'},{rotation:180,scale:1,backgroundColor:'#f7b50000',duration:.5,ease:'back.out(3)'});gsap.fromTo(bt.closest('.li'),{backgroundColor:'#f7b50044'},{backgroundColor:'#f7b50000',duration:.8});add(+bt.dataset.i,{x:r.left+r.width/2,y:r.top+r.height/2})};
+$('#tl').onclick=ev=>{const bt=ev.target.closest('button');if(!bt)return;const k=bt.dataset.k;O[k]--;const e=pe[k];lay();if(!O[k]){gsap.to(e,{scale:0,rotation:200,opacity:0,duration:.4,ease:'back.in(2)',onComplete:()=>{e.remove();delete pe[k]}})}else{bdg(e,k);gsap.fromTo(e,{scale:.85},{scale:1,duration:.5,ease:'elastic.out(1,.4)'})}tix()};
+const hd=document.querySelector('.tk header');hd.style.position='relative';hd.insertAdjacentHTML('beforeend','<button id="clr" class="wide" style="position:absolute;right:1rem;top:1rem;color:#fff;text-decoration:underline">Clear table</button>');
+$('#clr').onclick=()=>{Object.keys(O).forEach(k=>O[k]=0);Object.keys(pe).forEach(k=>{const e=pe[k];delete pe[k];gsap.to(e,{scale:0,rotation:200,opacity:0,duration:.45,ease:'back.in(2)',delay:Math.random()*.25,onComplete:()=>e.remove()})});tix()};
+gsap.from('#ls .li',{x:70,opacity:0,stagger:.07,duration:.8,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#ls',start:'top 88%'}});
+gsap.from('.tk',{y:60,opacity:0,rotation:3,duration:1,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.tk',start:'top 90%'}});
+tix()})()}
