@@ -1,60 +1,61 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Red Lantern – Chinese kitchen by the sea</title>
-<meta name="claude:search" content="One-page restaurant website for Red Lantern, a Chinese kitchen and cocktail bar by the sea. A rotating dinner table of signature dishes, a build-your-own-table pre-order, scroll-driven cocktail reel and menu book, fire and steam wipe, bar nights strip and a table booking card. Crimson, sun yellow and cream.">
+<html lang="en"><head><meta charset="utf-8"><title>Café Hideout – Coffee &amp; Food</title>
+<meta name="description" content="Café Hideout, coffee and food. Browse the full menu: coffee, shakes, snacks, starters, mains, Chinese, continental, biryani and desserts.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css"></head><body><div class="m3" aria-hidden="true"><div class="cb" id="cb"><i>🥟</i><i>🔥</i><i>🥢</i><i>🍜</i><i>🌶️</i><i>🍤</i></div></div>
-<nav><b>Red Lantern</b><a class="on" href="#hero">Home</a><a href="#rl">Cocktails</a><a href="#bk">Menu</a><a href="#kit">Kitchen</a><a class="btn" href="#book">Book a table</a></nav>
+<nav><b>Café Hideout</b><a class="on" href="#hero">Home</a><a href="#rl">Drinks</a><a href="#bk">Menu</a><a href="#ord">Order</a><a class="btn" href="#book">Plan your visit</a></nav>
 <div class="tick"><div id="tk"></div></div>
 
-<section id="hero"><div class="hc"><p class="wide" style="color:var(--ye)">Red Lantern · Chinese kitchen by the sea</p>
+<section id="hero"><div class="hc"><p class="wide" style="color:var(--ye)">Café Hideout · Coffee &amp; food</p>
 <p class="wide" id="hn" style="margin-top:1rem;opacity:.8"></p><h1 id="ht"></h1><p id="hd"></p>
 <div><span class="pr" id="hp"></span><button class="btn" style="background:#fff" id="hv">View the dish</button></div>
 <div class="ar"><button id="pv" aria-label="Previous dish">←</button><button id="nx" aria-label="Next dish">→</button></div>
 <p class="wide" style="margin-top:1.4rem;opacity:.6;font-size:.62rem">Click a plate or use the arrows to turn the table</p></div>
 <div id="tbl"></div><span class="px" data-s=".8" style="left:46%;top:12%">🌶️</span><span class="px" data-s="1.6" style="left:8%;top:72%">🧄</span><span class="px" data-s="1.2" style="left:52%;top:80%">🍋</span><span class="px" data-s="2" style="left:90%;top:16%">⭐</span></section>
-<section class="sw" aria-hidden="true"><div id="sw1">Fire · Steam · Smoke · Sea ·</div><div id="sw2">Wok hei · Dim sum · Roast · Tea ·</div></section>
-<section id="et"><div class="ep"><h2>Cooked at full fire.</h2><div><span class="rv">Wok hei is the smoky breath a seasoned wok gives food.</span><span class="rv">It only happens at four hundred degrees.</span><span class="rv">So every plate is tossed for under a minute.</span><span class="rv">Dumplings are folded by hand each morning.</span><span class="rv">The duck is lacquered, rested and carved to order.</span><span class="rv">Nothing waits. You eat it at its best.</span></div></div></section>
+<section class="sw" aria-hidden="true"><div id="sw1">Coffee · Food · Friends ·</div><div id="sw2">Brew · Bite · Chill · Repeat ·</div></section>
+<section id="et"><div class="ep"><h2>Welcome to Hideout.</h2><div><span class="rv">We are building this brand with love and passion, so every guest has an amazing experience.</span><span class="rv">We have grown to more than ten outlets.</span><span class="rv">We serve more than one lakh guests every month.</span><span class="rv">Any one of our kitchens prepares more than 200 dishes a day.</span><span class="rv">If anything goes wrong, we will make it fine and rebuild your experience.</span><span class="rv">Wishing you a great time at Café Hideout.</span></div></div></section>
 
 <section id="ord" class="pad"><h2 class="t" style="margin-bottom:2rem">Set your own table</h2>
-<div id="order"><div id="rt"></div><div><div id="ls"></div></div>
+<div id="order"><div id="rt"></div><div><div class="ch2" id="tabs" style="margin-bottom:1rem"></div><div id="ls"></div></div>
 <aside class="tk"><header><p class="wide" id="cn" style="color:var(--ye)">0 items</p><h3>Your table</h3></header><ul id="tl"></ul>
 <div class="tt"><div>Total <b id="tot">₹0</b></div><button class="btn" id="ob">Order with my booking</button></div></aside></div></section>
 
-<section id="kit"><div class="kv"><p class="wide" style="color:var(--ye)">The kitchen</p><h2>Clean flavours, fierce fire, <em>honest ingredients</em></h2><p>A seasoned wok, a hot flame and ingredients that speak for themselves. Cooked live on our line.</p><a class="btn o" href="#bk" style="text-decoration:none;display:inline-block">See the menu</a></div><div class="cg" id="cg"></div></section>
+<section id="kit"><div class="kv"><p class="wide" style="color:var(--ye)">The kitchen</p><h2>More than 200 dishes, <em>every single day</em></h2><p>Coffee, shakes, snacks, starters, mains and desserts. One menu, from the first cup to the last bite.</p><a class="btn o" href="#bk" style="text-decoration:none;display:inline-block">Flip the menu</a></div><div class="cg" id="cg"></div></section>
 
-<section id="sk" class="pad"><h2 class="t" style="margin-bottom:6vh">Why we cook this way</h2>
-<div class="sc" style="--i:0;--g:#8a3a12"><div><h3>Hand-folded</h3><p>Eighteen pleats on every soup dumpling, made before lunch service.</p></div><b>🥟</b></div>
-<div class="sc" style="--i:1;--g:#b5123a"><div><h3>Live fire</h3><p>A seasoned wok on a roaring flame. You watch it from your seat.</p></div><b>🔥</b></div>
-<div class="sc" style="--i:2;--g:#2f5a20"><div><h3>Honest produce</h3><p>Pak choi, garlic and chilli from the morning market, never frozen.</p></div><b>🥬</b></div>
-<div class="sc" style="--i:3;--g:#10282f"><div><h3>Tea at the table</h3><p>Oolong poured beside the mains to cut the heat and the richness.</p></div><b>🍵</b></div></section>
-<section id="arcS"><div class="ap"><h2>Signature plates</h2><div class="a0" id="a0"></div></div></section>
-<section id="dmS"><div class="dp"><ul id="dl"><li>Prep<small>Knife work and marinade, ten minutes before service.</small></li><li>Fire<small>The wok smokes before anything touches it.</small></li><li>Toss<small>Under a minute of constant motion.</small></li><li>Plate<small>Straight from the flame to your table.</small></li></ul><div class="rg" id="rg"><div id="rge">🔪</div></div></div></section>
-<section class="fw" id="fw"><h2 class="t" style="margin-bottom:2vh">Moments</h2><div class="fz" id="fz"></div><div class="fr"></div></section>
-<section id="din" class="pad"><p class="wide" style="text-align:center;color:var(--cr)">Food and drinks</p><h2 class="t">Dining at the kitchen</h2><p>A concise menu: honest plates built around clean ingredients and careful fire.</p><div class="st" id="st"></div></section>
+<section id="sk" class="pad"><h2 class="t" style="margin-bottom:6vh">Hideout at a glance</h2>
+<div class="sc" style="--i:0;--g:#2a2a2a"><div><h3>10+ outlets</h3><p>Café Hideout has grown to more than ten outlets.</p></div><b>🏪</b></div>
+<div class="sc" style="--i:1;--g:#5a3a10"><div><h3>1 lakh+ guests</h3><p>Serving more than one lakh guests every month.</p></div><b>👥</b></div>
+<div class="sc" style="--i:2;--g:#3a2a1a"><div><h3>200+ dishes</h3><p>Any one of our kitchens prepares more than 200 dishes every day.</p></div><b>🍽️</b></div>
+<div class="sc" style="--i:3;--g:#1f3a4a"><div><h3>We make it right</h3><p>If anything goes wrong, we will make it fine and rebuild your experience.</p></div><b>🤝</b></div>
+</section>
+<section id="arcS"><div class="ap"><h2>Hideout favourites</h2><div class="a0" id="a0"></div></div></section>
+<section id="dmS"><div class="dp"><ul id="dl"><li>Pick<small>Choose from the full menu, coffee to biryani.</small></li><li>Cook<small>Your order goes to the kitchen.</small></li><li>Plate<small>Served at your table.</small></li><li>Enjoy<small>Wishing you a great experience here.</small></li></ul><div class="rg" id="rg"><div id="rge">📋</div></div></div></section>
+<section class="fw" id="fw"><h2 class="t" style="margin-bottom:2vh">Pick a category</h2><div class="fz" id="fz"></div><div class="fr"></div></section>
+<section id="din" class="pad"><p class="wide" style="text-align:center;color:var(--cr)">Food and drinks</p><h2 class="t">From coffee to biryani</h2><p>Coffee, shakes, snacks, starters, mains and more.</p><div class="st" id="st"></div></section>
 
-<section class="rl" id="rl"><div class="pin"><div class="rb"><div id="rb"></div></div><div class="rh" id="rh">Wildly delicious.</div><div id="trk"></div><div class="pg">Scroll → <span><i id="pb"></i></span><b id="pn">01 / 08</b></div></div></section>
+<section class="rl" id="rl"><div class="pin"><div class="rb"><div id="rb"></div></div><div class="rh" id="rh">Cold &amp; delicious.</div><div id="trk"></div><div class="pg">Scroll → <span><i id="pb"></i></span><b id="pn">01 / 08</b></div></div></section>
 
 <section id="off" class="pad"><div class="sl" id="sl"></div><div class="dots" id="dt"></div></section>
 
 <section id="bk"><div class="bp"><p class="wide" style="color:var(--cr)">The menu</p><h2 class="t" style="margin-top:-.8rem">Open the book</h2><div class="bk" id="bb"></div><div class="ch" id="ch"></div></div></section>
 
 <section id="fs" class="pad"><div class="box" id="fx"><div class="fire"></div>
-<div class="lb" style="left:3%;opacity:.9">Fire<small>Wok hei at 400°</small></div><div class="lb" style="right:3%;text-align:right">Steam<small>Bamboo, slow and soft</small></div>
-<div class="ct"><h2>Two stations. <em>One kitchen.</em></h2><p style="margin:.6rem 0 1rem">Watch both fire up from your table.</p><a class="btn" href="#book" style="text-decoration:none;display:inline-block">Book a reservation</a></div>
-<div class="hd" id="hdl" role="slider" aria-label="Wipe between fire and steam" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i>←→</i></div></div>
-<div class="mq"><div>Fire &amp; steam · Wok hei · Dim sum · Fire &amp; steam · Wok hei · Dim sum ·&nbsp;</div></div></section>
+<div class="lb" style="left:3%;opacity:.9">Hot<small>Coffee &amp; chai</small></div><div class="lb" style="right:3%;text-align:right">Cold<small>Frappes, shakes &amp; mocktails</small></div>
+<div class="ct"><h2>Hot or cold. <em>Your call.</em></h2><p style="margin:.6rem 0 1rem">Slide to pick your side of the beverage menu.</p><a class="btn" href="#rl" style="text-decoration:none;display:inline-block">See the drinks</a></div>
+<div class="hd" id="hdl" role="slider" aria-label="Wipe between hot and cold" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i>←→</i></div></div>
+<div class="mq"><div>Hot · Cold · Coffee · Shakes · Hot · Cold · Coffee · Shakes ·&nbsp;</div></div></section>
 
-<section id="md"><header><b>At the bar this week</b><h2>Every night has a mood.</h2></header><div class="mt" id="mt"></div></section>
+<section id="md"><header><b>Hideout in numbers</b><h2>Made with love and passion.</h2></header><div class="mt" id="mt"></div></section>
 
-<section id="book" class="pad"><div id="bkg"><div class="bh"><h2>Book a table</h2><p>Pick a day, a time and a seat. We confirm by phone.</p></div>
+<section id="book" class="pad"><div id="bkg"><div class="bh"><h2>Plan your visit</h2><p>Pick a day, time and seat, then call us to confirm.</p></div>
 <div class="bf"><label>Day<div class="ch2" id="bd"></div></label><label>Time<div class="ch2" id="bt"></div></label><label>Seat<div class="ch2" id="bz"></div></label>
 <label>Guests<div class="gs"><button id="gm" aria-label="Fewer guests">−</button><b id="gn">2</b><button id="gp" aria-label="More guests">+</button></div></label>
 <label>Name<input id="nm" autocomplete="name"></label><label>Phone<input id="ph" type="tel" autocomplete="tel"></label>
 <div id="tkt"></div><p id="po" class="wide" style="color:var(--cr)"></p><button class="btn" id="rq" style="background:var(--cr);color:#fff">Request my table</button></div></div></section>
-<footer>Red Lantern is a fictional restaurant. Concept recreation for a portfolio study.</footer>
+<footer>Café Hideout, Coffee &amp; Food. Menu and details provided by the client.<br>Feedback: <a href="mailto:hello@redbrickretail.in">hello@redbrickretail.in</a> · <a href="tel:+919661668237">+91 96616 68237</a></footer>
 
 <script src="js/main.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

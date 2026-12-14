@@ -24,15 +24,17 @@ const scs=[...document.querySelectorAll('.sc')];scs.forEach((c,i)=>{if(scs[i+1])
 document.querySelectorAll('.btn').forEach(b=>{const x=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),y=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.35);y((e.clientY-r.top-r.height/2)*.35)});b.addEventListener('pointerleave',()=>{x(0);y(0)})});
 }
 addEventListener('load',()=>ScrollTrigger.refresh())}
-// real 3D model: wok over flame
+// real 3D model: coffee cup with steam
 if(window.THREE){const m=document.querySelector('.m3'),W=150,rn=new THREE.WebGLRenderer({alpha:true,antialias:true});rn.setPixelRatio(Math.min(devicePixelRatio,2));rn.setSize(W,W);m.append(rn.domElement);
 const sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(40,1,.1,20);cm.position.set(0,1.4,4.2);cm.lookAt(0,0,0);
-sc.add(new THREE.AmbientLight(0xffffff,.6));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(2,4,3);sc.add(dl);const pl=new THREE.PointLight(0xff6a1a,2.2,8);pl.position.set(0,-1.2,.5);sc.add(pl);
-const g=new THREE.Group(),mt=new THREE.MeshStandardMaterial({color:0x2a2a2e,metalness:.85,roughness:.3,side:THREE.DoubleSide});
-g.add(new THREE.Mesh(new THREE.SphereGeometry(1.3,40,20,0,Math.PI*2,Math.PI/2,Math.PI/2),mt));
-const rim=new THREE.Mesh(new THREE.TorusGeometry(1.3,.06,12,48),mt);rim.rotation.x=Math.PI/2;g.add(rim);
-const hd=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.6,12),new THREE.MeshStandardMaterial({color:0x7a3a12,roughness:.7}));hd.rotation.z=Math.PI/2;hd.position.set(2.0,.05,0);g.add(hd);
-const fl=[];for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.22,.9,10),new THREE.MeshBasicMaterial({color:i%2?0xffc23a:0xe8481c}));const a=i/5*6.283;c.position.set(Math.cos(a)*.5,-1.55,Math.sin(a)*.5);c.rotation.x=Math.PI;fl.push(c);g.add(c)}
+sc.add(new THREE.AmbientLight(0xffffff,.6));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(2,4,3);sc.add(dl);const pl=new THREE.PointLight(0xf5b400,1.6,8);pl.position.set(0,1.5,2);sc.add(pl);
+const g=new THREE.Group(),mt=new THREE.MeshStandardMaterial({color:0xf4efe6,metalness:.1,roughness:.35,side:THREE.DoubleSide});
+const cup=new THREE.Mesh(new THREE.CylinderGeometry(1,.7,1.1,40,1,true),mt);cup.position.y=.1;g.add(cup);
+const bs=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.08,40),mt);bs.position.y=-.45;g.add(bs);
+const sa=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.2,.1,48),mt);sa.position.y=-.55;g.add(sa);
+const cf=new THREE.Mesh(new THREE.CircleGeometry(.93,40),new THREE.MeshStandardMaterial({color:0x3a1f0e,roughness:.3}));cf.rotation.x=-Math.PI/2;cf.position.y=.5;g.add(cf);
+const hd=new THREE.Mesh(new THREE.TorusGeometry(.38,.08,12,24,Math.PI*1.3),mt);hd.position.set(1.0,.1,0);hd.rotation.z=-Math.PI*.65;g.add(hd);
+const fl=[];for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.SphereGeometry(.14,12,12),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}));c.position.x=(i-2)*.2;fl.push(c);g.add(c)}
 g.rotation.x=.35;sc.add(g);let ry=0,mxn=0;addEventListener('pointermove',e=>mxn=e.clientX/innerWidth-.5);
 if(window.ScrollTrigger)ScrollTrigger.create({start:0,end:'max',onUpdate:s=>ry=s.progress*Math.PI*10});
-gsap.ticker.add(t=>{g.rotation.y+=((ry+mxn*1.5)-g.rotation.y)*.08;fl.forEach((c,i)=>{c.scale.y=1+Math.sin(t*9+i*2)*.25;c.position.y=-1.55+Math.sin(t*7+i)*.04});pl.intensity=2+Math.sin(t*11)*.4;rn.render(sc,cm)})}
+gsap.ticker.add(t=>{g.rotation.y+=((ry+mxn*1.5)-g.rotation.y)*.08;fl.forEach((c,i)=>{const u=(t*.5+i*.2)%1;c.position.y=.7+u*1.1;c.position.x=(i-2)*.2+Math.sin(t*2+i)*.1;c.material.opacity=.7*(1-u)});pl.intensity=2+Math.sin(t*11)*.4;rn.render(sc,cm)})}
