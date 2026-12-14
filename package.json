@@ -3,5 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Red Lantern: one-page 3D restaurant website (static, no build step)",
-  "scripts": { "dev": "npx serve ." }
+  "scripts": {
+    "dev": "npx serve public"
+  }
 }
