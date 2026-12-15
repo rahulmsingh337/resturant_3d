@@ -16,7 +16,7 @@ const tl=gsap.timeline({scrollTrigger:{trigger:'#et',start:'top top',end:'bottom
 rvs.forEach((e,i)=>tl.fromTo(e,{opacity:.12,y:24,filter:'blur(4px)'},{opacity:1,y:0,filter:'blur(0px)',duration:1},i));
 // section titles
 // combo cards
-gsap.from('.cd',{y:90,opacity:0,stagger:.12,duration:.9,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#cg',start:'top 88%'}});
+gsap.from('.cd',{y:90,rotationX:-40,scale:.88,transformPerspective:900,transformOrigin:'50% 100%',opacity:0,stagger:.12,duration:.9,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#cg',start:'top 88%'}});
 // stacking cards scale back
 const scs=[...document.querySelectorAll('.sc')];scs.forEach((c,i)=>{if(scs[i+1])gsap.to(c,{scale:.92,filter:'brightness(.65)',ease:'none',scrollTrigger:{trigger:scs[i+1],start:'top 75%',end:'top 20%',scrub:true}})});
 // magnetic buttons
@@ -34,6 +34,6 @@ const sa=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.2,.1,48),mt);sa.positio
 const cf=new THREE.Mesh(new THREE.CircleGeometry(.93,40),new THREE.MeshStandardMaterial({color:0x3a1f0e,roughness:.3}));cf.rotation.x=-Math.PI/2;cf.position.y=.5;g.add(cf);
 const hd=new THREE.Mesh(new THREE.TorusGeometry(.38,.08,12,24,Math.PI*1.3),mt);hd.position.set(1.0,.1,0);hd.rotation.z=-Math.PI*.65;g.add(hd);
 const fl=[];for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.SphereGeometry(.14,12,12),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}));c.position.x=(i-2)*.2;fl.push(c);g.add(c)}
-g.rotation.x=.35;sc.add(g);let ry=0,mxn=0;addEventListener('pointermove',e=>mxn=e.clientX/innerWidth-.5);
+g.rotation.x=.35;sc.add(g);const sp={v:0};m.style.pointerEvents='auto';m.style.cursor='pointer';m.onclick=()=>{gsap.to(sp,{v:sp.v+Math.PI*4,duration:1.8,ease:'power3.out'});gsap.fromTo(g.scale,{x:1,y:1,z:1},{x:1.35,y:1.35,z:1.35,duration:.3,yoyo:true,repeat:1,ease:'back.out(3)'})};let ry=0,mxn=0;addEventListener('pointermove',e=>mxn=e.clientX/innerWidth-.5);
 if(window.ScrollTrigger)ScrollTrigger.create({start:0,end:'max',onUpdate:s=>ry=s.progress*Math.PI*10});
-gsap.ticker.add(t=>{g.rotation.y+=((ry+mxn*1.5)-g.rotation.y)*.08;fl.forEach((c,i)=>{const u=(t*.5+i*.2)%1;c.position.y=.7+u*1.1;c.position.x=(i-2)*.2+Math.sin(t*2+i)*.1;c.material.opacity=.7*(1-u)});pl.intensity=2+Math.sin(t*11)*.4;rn.render(sc,cm)})}
+gsap.ticker.add(t=>{g.rotation.y+=((ry+mxn*1.5+sp.v)-g.rotation.y)*.08;fl.forEach((c,i)=>{const u=(t*.5+i*.2)%1;c.position.y=.7+u*1.1;c.position.x=(i-2)*.2+Math.sin(t*2+i)*.1;c.material.opacity=.7*(1-u)});pl.intensity=2+Math.sin(t*11)*.4;rn.render(sc,cm)})}

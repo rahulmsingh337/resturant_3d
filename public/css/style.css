@@ -182,3 +182,21 @@ nav b{font:800 1.45rem Fraunces;letter-spacing:-.01em}
 #intro{position:fixed;inset:0;z-index:200;background:#120c08;color:#f2b33d;display:grid;place-items:center;text-align:center}
 #intro span{font-size:3.4rem;display:block}#intro b{font:900 italic clamp(2.6rem,8vw,5.5rem) Fraunces;display:block;line-height:1}
 #intro small{letter-spacing:.4em;text-transform:uppercase;font-weight:700;opacity:.7;font-size:.8rem}
+
+/* ===== Interaction pack ===== */
+.cur.lb{width:84px;height:84px;margin:-24px;background:#f2b33d;border-color:#f2b33d;mix-blend-mode:normal;display:grid;place-items:center}
+.cur.lb::after{content:attr(data-l);font:800 .68rem 'DM Sans';letter-spacing:.14em;color:#1d130d}
+.sp2{position:fixed;z-index:98;pointer-events:none;color:#f2b33d;font-size:1.1rem;text-shadow:0 0 8px #f2b33d99}
+.m3{pointer-events:auto}
+.px2{position:absolute;pointer-events:none;z-index:0;filter:drop-shadow(0 10px 14px #0004)}
+[data-lyr]>*:not(.px2):not(.vt){position:relative;z-index:2}
+.vt{position:absolute;left:1vw;top:8%;writing-mode:vertical-rl;rotate:180deg;font:900 italic clamp(3rem,7vw,6rem) Fraunces;color:transparent;-webkit-text-stroke:1.5px #2a1a1244;pointer-events:none;white-space:nowrap;z-index:0}
+@media(max-width:760px){.vt{display:none}}
+.ln{display:block;overflow:hidden}.li2{display:block;will-change:transform}
+#sk h2.t{position:sticky;top:96px;z-index:0}.sc{z-index:calc(1 + var(--i))}
+.nc{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r)) scale(var(--sc,1))}
+.nc.o{transform:perspective(800px) translateY(-12px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
+.ac p{position:absolute;top:1rem;right:1rem;background:var(--ye);color:#1d130d;font-weight:800;border-radius:99px;padding:.2rem .7rem;font-size:.85rem}
+.fz p{position:absolute;bottom:3.4rem;left:1rem;font-weight:700;opacity:.85;font-size:.9rem}.fz>div{cursor:pointer}
+#rc{margin:1.4rem auto 0;max-width:460px;background:#fffaf0;border-radius:16px;padding:1rem 1.3rem;box-shadow:0 12px 30px #0002;font-size:.95rem;min-height:120px}
+#rc li{display:flex;justify-content:space-between;list-style:none;padding:.3rem 0;border-bottom:1px dashed #2a1a1233}#rc ul{padding:0;margin:0}#rc .tt2{margin-top:.6rem;font:800 1.4rem Fraunces;display:flex;justify-content:space-between;color:var(--or)}#rc small{display:block;margin-top:.5rem;font-weight:700;color:var(--gr)}

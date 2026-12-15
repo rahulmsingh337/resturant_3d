@@ -291,7 +291,7 @@ $('#tl').onclick=()=>{};
 $('#ob').onclick=()=>{const ks=Object.keys(O).filter(k=>O[k]);if(!ks.length)return;$('#po').textContent='Pre-order · '+$('#tot').textContent+' · '+ks.map(k=>O[k]+'× '+P[k][0]).join(', ');document.getElementById('book').scrollIntoView({behavior:'smooth'})};ord();
 // combos
 $('#cg').innerHTML=TB.map((t,i)=>`<article class="cd" data-t="${i}" tabindex="0"><div class="im" style="--g:${t.c}"><span class="wide">${t.i.length} items</span>${t.e}</div><div><h3>${t.t}</h3><p>${t.i.slice(0,3).map(k=>P[k][0]).join(' · ')}</p><b>From ${R(Math.min(...t.i.map(k=>P[k][1])))}</b><em>Order</em></div></article>`).join('');
-$('#cg').onclick=e=>{const c=e.target.closest('.cd');if(c){selTab(+c.dataset.t);document.getElementById('ord').scrollIntoView({behavior:'smooth'})}};
+$('#cg').onclick=e=>{const c=e.target.closest('.cd,.nc');if(c){selTab(+c.dataset.t);document.getElementById('ord').scrollIntoView({behavior:'smooth'})}};
 // strips
 const S=[["Coffee","#4a2a14","☕"],["Shakes","#7a3a5a","🥤"],["Pizza and pasta","#a8321a","🍕"],["Tandoori","#9a3a10","🍢"],["Main course","#6a2a10","🍛"],["Chinese","#7a1a1a","🥡"],["Biryani","#8a6a1a","🍚"],["Desserts","#5a2a3a","🍨"]];
 $('#st').innerHTML=S.map((s,i)=>`<div class="${i==1?'o':''}" style="--g:${s[1]}" tabindex="0"><i>${s[2]}</i><span>${s[0]}</span></div>`).join('');
@@ -342,17 +342,17 @@ const bx=$('#bb');bx.style.translate=(bp<.5?-25*(1-bp*2):bp>9.5?25*(bp-9.5)*2:0)
 if(!touched&&!rm){sx(50+Math.sin(performance.now()/1500)*40)}
 requestAnimationFrame(loop)}loop();
 const cu=document.createElement('div');cu.className='cur';document.body.append(cu);let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;if(!t.closest)return;cu.classList.toggle('h',!!t.closest('a,button,.cd,.nc,.st div'));const c=t.closest('.cd');if(c){const b=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*16+'deg');c.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*16+'deg');c.style.setProperty('--sc',1.06)}});
-document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.cd');if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');c.style.setProperty('--sc',1)}});
-$('#a0').innerHTML=D.map(d=>`<div class="ac" style="--g:${d[4]}">${d[3]}<h3>${d[0]}</h3></div>`).join('');
-$('#fz').innerHTML=S.map(s=>`<div style="--g:${s[1]}">${s[2]}<h3>${s[0]}</h3></div>`).join('');
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;if(!t.closest)return;cu.classList.toggle('h',!!t.closest('a,button,.cd,.nc,.st div'));const c=t.closest('.cd,.nc');if(c){const b=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*16+'deg');c.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*16+'deg');c.style.setProperty('--sc',1.06)}});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.cd,.nc');if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');c.style.setProperty('--sc',1)}});
+$('#a0').innerHTML=D.map(d=>`<div class="ac" style="--g:${d[4]}">${d[3]}<p>₹${d[1]}</p><h3>${d[0]}</h3></div>`).join('');
+$('#fz').innerHTML=TB.map((t,i)=>`<div data-t="${i}" style="--g:${t.c}">${t.e}<h3>${t.t}</h3><p>${t.i.length} items</p></div>`).join('');$('#fz').onclick=e=>{const c=e.target.closest('[data-t]');if(c){selTab(+c.dataset.t);document.getElementById('ord').scrollIntoView({behavior:'smooth'})}};
 const pxs=[...document.querySelectorAll('.px')],rvs=[...document.querySelectorAll('.rv')],acs=[...document.querySelectorAll('.ac')],dls=[...$('#dl').children],fzs=[...$('#fz').children],cbx=$('#cb');
 const pr=id=>{const r=$(id).getBoundingClientRect();return[r,cl(-r.top/(r.height-innerHeight),0,1)]};
 function loop2(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cu.style.transform=`translate(${cx}px,${cy}px)`;
 const y=scrollY,ox=mx/innerWidth-.5,oy=my/innerHeight-.5;
 if(!rm)pxs.forEach(e=>{const s=+e.dataset.s;e.style.translate=`${-ox*s*60}px ${-oy*s*60}px`});
 let r,p;
-[r,p]=pr('#arcS');if(r.top<innerHeight&&r.bottom>0){const t=p*(acs.length-1),R=innerHeight*.95;acs.forEach((e,i)=>{const a=(i-t)*17;e.style.transform=`rotate(${a}deg) translateY(${-R}px)`;e.style.opacity=cl(1.2-Math.abs(a)/60,0,1)})}
-[r,p]=pr('#dmS');if(r.top<innerHeight&&r.bottom>0){const s=Math.min(3,Math.floor(p*4));dls.forEach((e,i)=>e.classList.toggle('o',i==s));$('#rg').style.setProperty('--p',p*100);$('#rge').textContent=['📋','👨‍🍳','🍽️','☕'][s]}
+[r,p]=pr('#arcS');if(r.top<innerHeight&&r.bottom>0){const t=p*(acs.length-1),R=innerHeight*.95;acs.forEach((e,i)=>{const a=(i-t)*17;e.style.transform=`rotate(${a}deg) translateY(${-R}px) scale(${1+Math.max(0,1-Math.abs(a)/17)*.22})`;e.style.opacity=cl(1.2-Math.abs(a)/60,0,1)})}
+[r,p]=pr('#dmS');if(r.top<innerHeight&&r.bottom>0){const s=Math.min(3,Math.floor(p*4));dls.forEach((e,i)=>e.classList.toggle('o',i==s));$('#rg').style.setProperty('--p',p*100);$('#rge').textContent=['📋','👨‍🍳','🍽️','☕'][s];window.rcpt&&rcpt(s)}
 const f=$('#fw').getBoundingClientRect();if(f.top<innerHeight&&f.bottom>0){const m=innerWidth/2;fzs.forEach(e=>{const b=e.getBoundingClientRect(),d=Math.min(1,Math.abs(b.left+b.width/2-m)/(innerWidth/2));e.style.setProperty('--k',1.08-d*.35);e.style.setProperty('--o',1-d*.6)})}
 requestAnimationFrame(loop2)}loop2();
