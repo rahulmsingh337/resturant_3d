@@ -274,7 +274,7 @@ Choco Fantasy 150 v
 Choco Fantasy with Ice Cream 190 v
 Brownie Sizzler 240 v`;
 const TB=[],P=[];RAW.split('\n').forEach(l=>{if(l[0]=='#'){const[t,e,c]=l.slice(1).split('|');TB.push({t,e,c,i:[]})}else if(l.trim()){const m=l.match(/^(.*) (\d+) ([vn])$/),T=TB[TB.length-1];P.push([m[1],+m[2],T.t,T.e,T.c,'',m[3]]);T.i.push(P.length-1)}});
-let tb0=0;
+let tb0=0;const CI={'Cold drinks':'shake','Desserts':'brownie'};
 function rows(){$('#ls').innerHTML=TB[tb0].i.map(i=>{const d=P[i];return`<div class="li"><div class="pl" style="--f:${d[4]}">${d[3]}</div><h3><i class="vg ${d[6]}"></i>${d[0]}</h3><span class="pp">${R(d[1])}</span><button data-i="${i}" aria-label="Add ${d[0]}">+</button></div>`}).join('')}
 function tabs(){$('#tabs').innerHTML=TB.map((t,i)=>`<button type="button" data-t="${i}" class="${i==tb0?'o':''}">${t.e} ${t.t}</button>`).join('')}
 function selTab(i){tb0=i;tabs();rows();if(window.gsap&&typeof rm!=='undefined'&&!rm)gsap.from('#ls .li',{y:24,opacity:0,stagger:.03,duration:.5,clearProps:'all'})}
@@ -290,11 +290,11 @@ $('#ls').onclick=e=>{const b=e.target.closest('button');if(b){O[b.dataset.i]=(O[
 $('#tl').onclick=()=>{};
 $('#ob').onclick=()=>{const ks=Object.keys(O).filter(k=>O[k]);if(!ks.length)return;$('#po').textContent='Pre-order · '+$('#tot').textContent+' · '+ks.map(k=>O[k]+'× '+P[k][0]).join(', ');document.getElementById('book').scrollIntoView({behavior:'smooth'})};ord();
 // combos
-$('#cg').innerHTML=TB.map((t,i)=>`<article class="cd" data-t="${i}" tabindex="0"><div class="im" style="--g:${t.c}"><span class="wide">${t.i.length} items</span>${t.e}</div><div><h3>${t.t}</h3><p>${t.i.slice(0,3).map(k=>P[k][0]).join(' · ')}</p><b>From ${R(Math.min(...t.i.map(k=>P[k][1])))}</b><em>Order</em></div></article>`).join('');
-$('#cg').onclick=e=>{const c=e.target.closest('.cd,.nc');if(c){selTab(+c.dataset.t);document.getElementById('ord').scrollIntoView({behavior:'smooth'})}};
+$('#cg').innerHTML=TB.map((t,i)=>`<article class="cd" data-t="${i}" tabindex="0"><div class="im" style="--g:${CI[t.t]?`linear-gradient(#0000 40%,#0007),url(images/cafe/${CI[t.t]}.webp) center/cover`:t.c}"><span class="wide">${t.i.length} items</span>${CI[t.t]?'':t.e}</div><div><h3>${t.t}</h3><p>${t.i.slice(0,3).map(k=>P[k][0]).join(' · ')}</p><b>From ${R(Math.min(...t.i.map(k=>P[k][1])))}</b><em>Order</em></div></article>`).join('');
+$('#cg').onclick=e=>{const c=e.target.closest('.cd,.nc,.tl');if(c){selTab(+c.dataset.t);document.getElementById('ord').scrollIntoView({behavior:'smooth'})}};
 // strips
-const S=[["Coffee","#4a2a14","☕"],["Shakes","#7a3a5a","🥤"],["Pizza and pasta","#a8321a","🍕"],["Tandoori","#9a3a10","🍢"],["Main course","#6a2a10","🍛"],["Chinese","#7a1a1a","🥡"],["Biryani","#8a6a1a","🍚"],["Desserts","#5a2a3a","🍨"]];
-$('#st').innerHTML=S.map((s,i)=>`<div class="${i==1?'o':''}" style="--g:${s[1]}" tabindex="0"><i>${s[2]}</i><span>${s[0]}</span></div>`).join('');
+const S=[["Our café","#4a2a14","","front"],["Inside","#4a2a14","","inside"],["Shakes","#7a3a5a","","shake"],["Desserts","#5a2a3a","","brownie"],["Long table","#4a2a14","","table"],["Biryani","#8a6a1a","🍚"],["Tandoori","#9a3a10","🍢"],["Main course","#6a2a10","🍛"]];
+$('#st').innerHTML=S.map((s,i)=>`<div class="${i==1?'o':''}" style="--g:${s[3]?`linear-gradient(#0000 55%,#000a),url(images/cafe/${s[3]}.webp) center/cover`:s[1]}" tabindex="0"><i>${s[2]}</i><span>${s[0]}</span></div>`).join('');
 const sts=[...$('#st').children],op=e=>sts.forEach(x=>x.classList.toggle('o',x==e));
 sts.forEach(e=>{e.onmouseenter=()=>matchMedia('(hover:hover)').matches&&op(e);e.onclick=()=>op(e);e.onkeydown=k=>k.key=='Enter'&&op(e)});
 // reel
@@ -321,8 +321,8 @@ const fx=$('#fx');let touched=0,xv=50;const sx=v=>{xv=cl(v,3,97);fx.style.setPro
 fx.onpointerdown=e=>{touched=1;fx.setPointerCapture(e.pointerId);mv(e)};const mv=e=>{if(touched==1&&e.buttons!==0||e.pointerType=='touch'&&touched)sx((e.clientX-fx.getBoundingClientRect().left)/fx.offsetWidth*100)};fx.onpointermove=mv;
 $('#hdl').onkeydown=e=>{touched=1;if(e.key=='ArrowLeft')sx(xv-5);if(e.key=='ArrowRight')sx(xv+5)};
 // nights
-const N=[["10+ outlets","Growing","#2a1a12","Built with love and passion, one café at a time.","-3deg","🏪"],["1 lakh+ guests","Every month","#8a5a1e","Thank you for the love and support.","2deg","👥"],["200+ dishes","Every day","#a8321a","Prepared in any of our kitchens.","-1deg","🍽️"],["Feedback","Write to us","#2f6b45","hello@redbrickretail.in · +91 96616 68237","3deg","💬"],["Great experience","Wishing you","#5a1a1a","From the management, Café Hideout.","-2deg","☕"]];
-const nh=N.map(n=>`<div class="nc" style="--r:${n[4]}" tabindex="0"><div class="im" style="--g:${n[2]}">${n[5]}<span>${n[1]}</span></div><h3>${n[0]}<i>↗</i></h3><p>${n[3]}</p></div>`).join('');$('#mt').innerHTML=nh+nh;
+const N=[["10+ outlets","Growing","#2a1a12","Built with love and passion, one café at a time.","-3deg","🏪"],["1 lakh+ guests","Every month","#8a5a1e","Thank you for the love and support.","2deg","👥"],["200+ dishes","Every day","#a8321a","Prepared in any of our kitchens.","-1deg","🍽️"],["Feedback","Write to us","#2f6b45","rs826748@gmail.com · +91 89898 05836","3deg","💬"],["Great experience","Wishing you","#5a1a1a","From the management, Café Hideout.","-2deg","☕"]];['front','inside','shake',null,'table'].forEach((x,i)=>{N[i][6]=x});
+const nh=N.map(n=>`<div class="nc" style="--r:${n[4]}" tabindex="0"><div class="im" style="--g:${n[6]?`url(images/cafe/${n[6]}.webp) center/cover`:n[2]}">${n[6]?'':n[5]}<span>${n[1]}</span></div><h3>${n[0]}<i>↗</i></h3><p>${n[3]}</p></div>`).join('');$('#mt').innerHTML=nh+nh;
 $('#mt').onclick=e=>{const c=e.target.closest('.nc');if(!c)return;const w=c.classList.contains('o');document.querySelectorAll('.nc.o').forEach(x=>x.classList.remove('o'));if(!w)c.classList.add('o')};
 // booking
 const st={d:0,t:'7:30 pm',z:'No preference',g:2},dy=[];for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()+i);dy.push(x)}
@@ -332,7 +332,7 @@ ch('#bt',['6:00 pm','7:30 pm','9:00 pm','10:30 pm'],'t',x=>x);ch('#bz',['No pref
 $('#tkt').innerHTML=`<b>${dy[st.d].toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</b> · ${st.t}<br>${st.g} guests · ${st.z}`}
 if(dy[0].getDay()==1)st.d=1;draw();
 $('#gm').onclick=()=>{st.g=cl(st.g-1,1,20);draw()};$('#gp').onclick=()=>{st.g=cl(st.g+1,1,20);draw()};
-$('#rq').onclick=()=>{if(!$('#nm').value.trim()||$('#ph').value.replace(/\D/g,'').length<7){$('#tkt').innerHTML='Add your name and a phone number we can reach you on.';return}$('#tkt').innerHTML+='<br><a href="tel:+919661668237"><b>Call +91 96616 68237 to confirm</b></a>'};
+$('#rq').onclick=()=>{if(!$('#nm').value.trim()||$('#ph').value.replace(/\D/g,'').length<7){$('#tkt').innerHTML='Add your name and a phone number we can reach you on.';return}$('#tkt').innerHTML+='<br><a href="tel:+918989805836"><b>Call +91 89898 05836 to confirm</b></a>'};
 // loop
 let rx=0,rw=0;const rl=$('#rl'),tk=$('#trk'),bkS=$('#bk'),rm=false;
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
@@ -342,10 +342,10 @@ const bx=$('#bb');bx.style.translate=(bp<.5?-25*(1-bp*2):bp>9.5?25*(bp-9.5)*2:0)
 if(!touched&&!rm){sx(50+Math.sin(performance.now()/1500)*40)}
 requestAnimationFrame(loop)}loop();
 const cu=document.createElement('div');cu.className='cur';document.body.append(cu);let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;if(!t.closest)return;cu.classList.toggle('h',!!t.closest('a,button,.cd,.nc,.st div'));const c=t.closest('.cd,.nc');if(c){const b=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*16+'deg');c.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*16+'deg');c.style.setProperty('--sc',1.06)}});
-document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.cd,.nc');if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');c.style.setProperty('--sc',1)}});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;if(!t.closest)return;cu.classList.toggle('h',!!t.closest('a,button,.cd,.nc,.st div'));const c=t.closest('.cd,.nc,.tl');if(c){const b=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*16+'deg');c.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*16+'deg');c.style.setProperty('--sc',1.06)}});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.cd,.nc,.tl');if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');c.style.setProperty('--sc',1)}});
 $('#a0').innerHTML=D.map(d=>`<div class="ac" style="--g:${d[4]}">${d[3]}<p>₹${d[1]}</p><h3>${d[0]}</h3></div>`).join('');
-$('#fz').innerHTML=TB.map((t,i)=>`<div data-t="${i}" style="--g:${t.c}">${t.e}<h3>${t.t}</h3><p>${t.i.length} items</p></div>`).join('');$('#fz').onclick=e=>{const c=e.target.closest('[data-t]');if(c){selTab(+c.dataset.t);document.getElementById('ord').scrollIntoView({behavior:'smooth'})}};
+$('#fz').innerHTML=TB.map((t,i)=>`<div data-t="${i}" style="--g:${CI[t.t]?`linear-gradient(#0000 30%,#0009),url(images/cafe/${CI[t.t]}.webp) center/cover`:t.c}">${CI[t.t]?'':t.e}<h3>${t.t}</h3><p>${t.i.length} items</p></div>`).join('');$('#fz').onclick=e=>{const c=e.target.closest('[data-t]');if(c){selTab(+c.dataset.t);document.getElementById('ord').scrollIntoView({behavior:'smooth'})}};
 const pxs=[...document.querySelectorAll('.px')],rvs=[...document.querySelectorAll('.rv')],acs=[...document.querySelectorAll('.ac')],dls=[...$('#dl').children],fzs=[...$('#fz').children],cbx=$('#cb');
 const pr=id=>{const r=$(id).getBoundingClientRect();return[r,cl(-r.top/(r.height-innerHeight),0,1)]};
 function loop2(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cu.style.transform=`translate(${cx}px,${cy}px)`;

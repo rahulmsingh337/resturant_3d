@@ -1,7 +1,7 @@
 // Interaction pack: cursor labels + sparkle trail, parallax layers, line reveals, vertical text, 3D entrances, receipt demo
 (()=>{if(!window.gsap)return;const ST=window.ScrollTrigger,R2=n=>'₹'+n.toLocaleString('en-IN');
 // cursor labels + sparkle trail
-const LB=[['.li button','ADD'],['#ob,.tk button','GO'],['.cd','ORDER'],['.fz>div','PICK'],['.st div','OPEN'],['.hd','DRAG'],['.nc','TAP'],['.dish','TURN'],['.m3','SPIN'],['.ch button','FLIP'],['.pgs','SWIPE']];let lt=0;
+const LB=[['.li button','ADD'],['#ob,.tk button','GO'],['.cd','ORDER'],['.fz>div','PICK'],['.st div','OPEN'],['.hd','DRAG'],['.nc','TAP'],['.dish','TURN'],['.m3','SPIN'],['.ch button','FLIP'],['.pgs','SWIPE'],['.gal figure','ZOOM']];let lt=0;
 addEventListener('pointermove',e=>{const t=e.target;if(!t.closest||typeof cu==='undefined')return;let l='';for(const[s,x]of LB)if(t.closest(s)){l=x;break}cu.dataset.l=l;cu.classList.toggle('lb',!!l);
 if(e.pointerType==='mouse'&&t.closest('#hero')&&e.timeStamp-lt>55){lt=e.timeStamp;const s=document.createElement('span');s.className='sp2';s.textContent=['✦','✧','·'][Math.random()*3|0];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);gsap.to(s,{x:(Math.random()-.5)*50,y:30+Math.random()*40,rotation:Math.random()*180,scale:0,opacity:0,duration:.9,ease:'power2.out',onComplete:()=>s.remove()})}},{passive:true});
 if(!ST)return;
@@ -17,6 +17,9 @@ gsap.fromTo(v,{yPercent:0},{yPercent:-45,ease:'none',scrollTrigger:{trigger:p,st
 gsap.from('.nc',{y:80,rotationX:-30,transformPerspective:900,opacity:0,stagger:.1,duration:.9,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#mt',start:'top 88%'}});
 gsap.from('.st>div',{scale:.7,opacity:0,y:60,stagger:.07,duration:.8,ease:'back.out(1.5)',clearProps:'transform,opacity',scrollTrigger:{trigger:'#st',start:'top 85%'}});
 gsap.from('#bkg',{y:90,rotationX:12,transformPerspective:1200,opacity:0,duration:1,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#bkg',start:'top 88%'}});
+// gallery: parallax inside frames + clip reveal
+document.querySelectorAll('.gal figure').forEach(f=>{gsap.fromTo(f.querySelector('img'),{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}})});
+gsap.from('.gal figure',{clipPath:'inset(100% 0% 0% 0%)',stagger:.12,duration:1.1,ease:'power3.out',clearProps:'clipPath',scrollTrigger:{trigger:'.gal',start:'top 85%'}});
 // line-by-line paragraph reveal
 function lines(el){const w=el.textContent.trim().split(/\s+/);el.innerHTML=w.map(x=>`<span class="w">${x}</span>`).join(' ');let top=-1;const rows=[];el.querySelectorAll('.w').forEach(s=>{if(s.offsetTop!==top){rows.push([]);top=s.offsetTop}rows[rows.length-1].push(s.textContent)});
 el.innerHTML=rows.map(r=>`<span class="ln"><span class="li2">${r.join(' ')}</span></span>`).join('');
