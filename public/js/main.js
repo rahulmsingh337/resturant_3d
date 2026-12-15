@@ -334,7 +334,7 @@ if(dy[0].getDay()==1)st.d=1;draw();
 $('#gm').onclick=()=>{st.g=cl(st.g-1,1,20);draw()};$('#gp').onclick=()=>{st.g=cl(st.g+1,1,20);draw()};
 $('#rq').onclick=()=>{if(!$('#nm').value.trim()||$('#ph').value.replace(/\D/g,'').length<7){$('#tkt').innerHTML='Add your name and a phone number we can reach you on.';return}$('#tkt').innerHTML+='<br><a href="tel:+919661668237"><b>Call +91 96616 68237 to confirm</b></a>'};
 // loop
-let rx=0,rw=0;const rl=$('#rl'),tk=$('#trk'),bkS=$('#bk'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let rx=0,rw=0;const rl=$('#rl'),tk=$('#trk'),bkS=$('#bk'),rm=false;
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function loop(){const r=rl.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const p=cl(-r.top/(r.height-innerHeight),0,1),mx=Math.max(0,tk.scrollWidth-innerWidth),tg=-p*mx;rw=(tg-rx)*.1;rx+=rw;tk.style.transform=`translateX(${rx}px)`;tk.style.setProperty('--w',cl(rw*-.05,-6,6)+'deg');$('#pb').style.width=p*100+'%';$('#pn').textContent=String(Math.min(8,Math.floor(p*8)+1)).padStart(2,'0')+' / 08'}
 const b=bkS.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0){const t=cl(-b.top/(b.height-innerHeight),0,1)*10;bp+=(t-bp)*.09;lv.forEach((l,i)=>{const q=ease(cl(bp-i,0,1));l.style.transform=q==0||q==1?`rotateY(${-180*q}deg)`:`rotateY(${-180*q}deg) translateZ(${Math.sin(Math.PI*q)*20}px)`;l.style.zIndex=q>.5?i:20-i;l.style.pointerEvents='none'});

@@ -2,8 +2,8 @@ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
 if(!rm&&window.Lenis){const ls=new Lenis({lerp:.09});ls.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>ls.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 if(!rm){
 // hero intro
-gsap.from('.hc>*',{y:70,opacity:0,stagger:.1,duration:1.1,ease:'power4.out'});
-gsap.from('#tbl',{rotation:-50,scale:.55,opacity:0,duration:1.8,ease:'power3.out'});
+gsap.from('.hc>*',{delay:2.1,y:70,opacity:0,stagger:.1,duration:1.1,ease:'power4.out'});
+gsap.from('#tbl',{delay:2,rotation:-50,scale:.55,opacity:0,duration:1.8,ease:'power3.out'});
 // parallax layers
 pxs.forEach(e=>gsap.to(e,{y:-(+e.dataset.s)*220,rotation:(+e.dataset.s)*40,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}}));
 // sideways text
@@ -15,7 +15,6 @@ gsap.from('.ep h2 .ch1',{yPercent:120,opacity:0,rotation:8,stagger:.03,duration:
 const tl=gsap.timeline({scrollTrigger:{trigger:'#et',start:'top top',end:'bottom bottom',scrub:.6}});
 rvs.forEach((e,i)=>tl.fromTo(e,{opacity:.12,y:24,filter:'blur(4px)'},{opacity:1,y:0,filter:'blur(0px)',duration:1},i));
 // section titles
-document.querySelectorAll('.t').forEach(e=>gsap.from(e,{y:80,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
 // combo cards
 gsap.from('.cd',{y:90,opacity:0,stagger:.12,duration:.9,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#cg',start:'top 88%'}});
 // stacking cards scale back
