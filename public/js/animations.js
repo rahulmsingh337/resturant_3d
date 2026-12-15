@@ -1,5 +1,5 @@
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
-if(!rm&&window.Lenis){const ls=new Lenis({lerp:.09});ls.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>ls.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+if(!rm&&window.Lenis){const ls=new Lenis({lerp:.09});window.lenis=ls;ls.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>ls.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 if(!rm){
 // hero intro
 gsap.from('.hc>*',{delay:2.1,y:70,opacity:0,stagger:.1,duration:1.1,ease:'power4.out'});
