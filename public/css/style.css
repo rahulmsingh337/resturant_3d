@@ -132,3 +132,34 @@ nav{background:linear-gradient(90deg,#161616,#262626)}
 .cc p{position:absolute;bottom:3.4rem;left:1.4rem;font:800 1.1rem Archivo;color:var(--ye)}
 .cd .im{background:var(--g)}.cd{cursor:pointer}
 footer a{color:inherit}
+
+/* ===== Theme v2: espresso, cream, amber, chilli, leaf ===== */
+:root{--bg:#f6ecdc;--ink:#1d130d;--cr:#2a1a12;--dk:#120c08;--ye:#f2b33d;--or:#d2492a;--gr:#2f6b45}
+body{background:var(--bg);color:var(--ink)}
+section{z-index:1}
+nav{background:linear-gradient(90deg,#1c120d,#33200f);border-color:var(--ye)}
+.btn{color:#1d130d;box-shadow:0 8px 20px #f2b33d55;transition:box-shadow .3s}.btn:hover{box-shadow:0 12px 28px #f2b33d99}
+.tick{background:linear-gradient(90deg,#f2b33d,#ffd27a,#f2b33d);background-size:200% 100%;animation:tkb 10s linear infinite;color:#1d130d;border-top-color:#2a1a12}
+@keyframes tkb{to{background-position:200% 0}}
+#hero{background:linear-gradient(125deg,#1a100a,#3d2112,#120c08,#2e180d);background-size:320% 320%;animation:hg 20s ease infinite}
+@keyframes hg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.sm{position:absolute;bottom:-12vh;width:14vmax;height:22vmax;border-radius:50%;background:radial-gradient(#ffffff30,#0000 70%);filter:blur(22px);opacity:0;animation:rise var(--d,14s) ease-in infinite;animation-delay:var(--l,0s);z-index:1;pointer-events:none}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:.8}100%{transform:translate(var(--x,4vw),-95vh) scale(1.5);opacity:0}}
+.cd{background:#fffaf0}.tk{background:#fff6e6}.bf{background:#fffaf0}.dp{background:#f1e0c3}
+.rg{background:conic-gradient(var(--or) calc(var(--p)*1%),#2a1a121a 0)}
+.rh{color:var(--or)}
+.ch2 button{border-color:#2a1a1255;color:var(--cr)}.ch2 button.o{background:var(--cr);color:var(--ye);border-color:var(--cr)}
+#md{background:linear-gradient(135deg,#2a1a12,#4a2a14)}
+.bh{background:linear-gradient(135deg,#2a1a12,#d2492a)}
+.ap{background:#120c08}.rb{background:#2a1a12;color:var(--ye)}
+#fs .fire{background:radial-gradient(circle at 20% 60%,#ffc23a,#d2492a 35%,#4a1008 75%)}
+.kv{background:linear-gradient(100deg,#120c08cc,#0000 70%),radial-gradient(circle at 70% 60%,#f2b33d 0,#b3501a 28%,#1a0f09 62%)}
+.vg{border-color:#2f6b45}.vg:after{background:#2f6b45}.vg.n{border-color:#d2492a}.vg.n:after{background:#d2492a}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bgfx .bl{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+.b1{width:46vmax;height:46vmax;background:#f2b33d;left:-12vmax;top:-14vmax;animation:f1 26s ease-in-out infinite alternate}
+.b2{width:40vmax;height:40vmax;background:#ee8a68;right:-14vmax;top:28vh;animation:f2 32s ease-in-out infinite alternate}
+.b3{width:38vmax;height:38vmax;background:#a8d3a8;left:18vw;bottom:-16vmax;animation:f3 38s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(20vmax,16vmax) scale(1.25)}}@keyframes f2{to{transform:translate(-22vmax,-10vmax) scale(.85)}}@keyframes f3{to{transform:translate(16vmax,-14vmax) scale(1.2)}}
+#bgfx .dd{position:absolute;font-size:clamp(2rem,4vw,3.4rem);filter:grayscale(1) contrast(.5);opacity:.16;will-change:transform}
+@media(max-width:760px){#bgfx .bl{filter:blur(40px)}#bgfx .dd:nth-child(n+14){display:none}}
