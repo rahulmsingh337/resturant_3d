@@ -332,7 +332,7 @@ ch('#bt',['6:00 pm','7:30 pm','9:00 pm','10:30 pm'],'t',x=>x);ch('#bz',['No pref
 $('#tkt').innerHTML=`<b>${dy[st.d].toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</b> · ${st.t}<br>${st.g} guests · ${st.z}`}
 if(dy[0].getDay()==1)st.d=1;draw();
 $('#gm').onclick=()=>{st.g=cl(st.g-1,1,20);draw()};$('#gp').onclick=()=>{st.g=cl(st.g+1,1,20);draw()};
-$('#rq').onclick=()=>{if(!$('#nm').value.trim()||$('#ph').value.replace(/\D/g,'').length<7){$('#tkt').innerHTML='Add your name and a phone number we can reach you on.';return}$('#tkt').innerHTML+='<br><a href="tel:+919661668237"><b>Call +91 96616 68237 to confirm</b></a>'};
+$('#rq').onclick=()=>{draw();const ok=$('#nm').value.trim()&&$('#ph').value.replace(/\D/g,'').length>=7;$('#tkt').innerHTML+=ok?'<br><a href="tel:+919661668237"><b>Call +91 96616 68237 to confirm</b></a>':'<br><span role="alert">Add your name and a phone number we can reach you on.</span>'};
 // loop
 let rx=0,rw=0;const rl=$('#rl'),tk=$('#trk'),bkS=$('#bk'),rm=false;
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
