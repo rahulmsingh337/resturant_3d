@@ -212,3 +212,10 @@ nav b{font:800 1.45rem Fraunces;letter-spacing:-.01em}
 .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}.btn.o2{background:none;border:2px solid var(--cr);color:var(--cr);box-shadow:none;text-transform:none;letter-spacing:.02em}
 .bh{background:linear-gradient(135deg,#2a1a12dd,#d2492a99),url(../images/cafe/inside.webp) center/cover}
 .cd .im{background-size:cover}
+
+/* ===== WhatsApp ===== */
+.wa-fab{position:fixed;left:16px;bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:.6rem;height:58px;padding:0 18px 0 14px;border-radius:99px;background:#25D366;color:#06381b;text-decoration:none;box-shadow:0 10px 26px #0004;font-weight:800;font-size:.85rem}
+.wa-fab span{font-size:1.7rem;line-height:1}.wa-fab b{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .4s,margin .4s}.wa-fab:hover b{max-width:170px}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:99px;border:2px solid #25D366;animation:wap 2.2s ease-out infinite}
+@keyframes wap{to{transform:scale(1.5,1.4);opacity:0}}
+.btn.wa{background:#25D366;color:#06381b;box-shadow:0 8px 20px #25d36655}

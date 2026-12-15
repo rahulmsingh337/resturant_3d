@@ -24,4 +24,6 @@ Import this repo at vercel.com/new. Framework preset: **Other**. Build command: 
 
 ## Notes
 The menu data (names, prices, veg/non-veg) is typed from the client's menu pages in `public/js/main.js` (`RAW`). Dish artwork is emoji; replace with real photos in `public/images/` when available.
+WhatsApp booking and ordering open a pre-filled chat with +91 89898 05836 (set `NUM` in `public/js/whatsapp.js` to change it).
+
 Menu content and branding belong to Café Hideout.

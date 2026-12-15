@@ -1,7 +1,7 @@
 // Interaction pack: cursor labels + sparkle trail, parallax layers, line reveals, vertical text, 3D entrances, receipt demo
 (()=>{if(!window.gsap)return;const ST=window.ScrollTrigger,R2=n=>'₹'+n.toLocaleString('en-IN');
 // cursor labels + sparkle trail
-const LB=[['.li button','ADD'],['#ob,.tk button','GO'],['.cd','ORDER'],['.fz>div','PICK'],['.st div','OPEN'],['.hd','DRAG'],['.nc','TAP'],['.dish','TURN'],['.m3','SPIN'],['.ch button','FLIP'],['.pgs','SWIPE'],['.gal figure','ZOOM']];let lt=0;
+const LB=[['.wa-fab,.wa,#rq,#wo','CHAT'],['.li button','ADD'],['#ob,.tk button','GO'],['.cd','ORDER'],['.fz>div','PICK'],['.st div','OPEN'],['.hd','DRAG'],['.nc','TAP'],['.dish','TURN'],['.m3','SPIN'],['.ch button','FLIP'],['.pgs','SWIPE'],['.gal figure','ZOOM']];let lt=0;
 addEventListener('pointermove',e=>{const t=e.target;if(!t.closest||typeof cu==='undefined')return;let l='';for(const[s,x]of LB)if(t.closest(s)){l=x;break}cu.dataset.l=l;cu.classList.toggle('lb',!!l);
 if(e.pointerType==='mouse'&&t.closest('#hero')&&e.timeStamp-lt>55){lt=e.timeStamp;const s=document.createElement('span');s.className='sp2';s.textContent=['✦','✧','·'][Math.random()*3|0];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);gsap.to(s,{x:(Math.random()-.5)*50,y:30+Math.random()*40,rotation:Math.random()*180,scale:0,opacity:0,duration:.9,ease:'power2.out',onComplete:()=>s.remove()})}},{passive:true});
 if(!ST)return;
