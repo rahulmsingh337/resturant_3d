@@ -7,7 +7,7 @@
 **[🌐 Live site](https://resturant3d.vercel.app)** &nbsp;·&nbsp; **[💬 Order on WhatsApp](https://wa.me/918989805836?text=Hi%20Caf%C3%A9%20Hideout!)** &nbsp;·&nbsp; **[📞 +91 89898 05836](tel:+918989805836)**
 
 [![Last commit](https://img.shields.io/github/last-commit/rahulmsingh337/resturant_3d?style=for-the-badge&logo=github&color=f2b33d&labelColor=2a1a12)](https://github.com/rahulmsingh337/resturant_3d/commits/main)
-[![Vercel deployment](https://img.shields.io/github/deployments/rahulmsingh337/resturant_3d/Production?style=for-the-badge&logo=vercel&label=vercel&labelColor=2a1a12)](https://resturant3d.vercel.app)
+[![Vercel deployment](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Frahulmsingh337%2Fresturant_3d%2Fcommits%2Fmain%2Fstatus&query=%24.state&label=vercel%20deploy&logo=vercel&style=for-the-badge&color=f2b33d&labelColor=2a1a12)](https://resturant3d.vercel.app)
 [![Commit activity](https://img.shields.io/github/commit-activity/m/rahulmsingh337/resturant_3d?style=for-the-badge&color=d2492a&labelColor=2a1a12)](https://github.com/rahulmsingh337/resturant_3d/graphs/commit-activity)
 [![Repo size](https://img.shields.io/github/repo-size/rahulmsingh337/resturant_3d?style=for-the-badge&color=2f6b45&labelColor=2a1a12)](https://github.com/rahulmsingh337/resturant_3d)
 [![Top language](https://img.shields.io/github/languages/top/rahulmsingh337/resturant_3d?style=for-the-badge&color=f2b33d&labelColor=2a1a12)](https://github.com/rahulmsingh337/resturant_3d)
